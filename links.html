@@ -1,631 +1,114 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shivek Narang — Links</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #f9f8f6;
-    --surface: #ffffff;
-    --ink: #1c1c1e;
-    --ink-mid: #48484a;
-    --ink-faint: #8e8e93;
-    --accent: #1a3a5c;
-    --accent-warm: #c8b89a;
-    --rule: #e5e3de;
-    --hover: #f2f0eb;
-    --tag: #e8edf2;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'DM Sans', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 14px;
-    line-height: 1.6;
-    min-height: 100vh;
-  }
-
-  .page {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 1.5rem 5rem;
-  }
-
-  .header {
-    padding: 3.5rem 0 2.5rem;
-    border-bottom: 1px solid var(--rule);
-    margin-bottom: 2.5rem;
-  }
-  .header-name {
-    font-family: 'Lora', Georgia, serif;
-    font-size: 1.9rem;
-    font-weight: 500;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    margin-bottom: 0.3rem;
-  }
-  .header-role {
-    font-size: 0.75rem;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-bottom: 1rem;
-  }
-  .header-badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--tag);
-    padding: 0.25rem 0.65rem;
-    border-radius: 2px;
-  }
-
-  .section { margin-bottom: 2.5rem; }
-  .section-label {
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    padding-bottom: 0.6rem;
-    border-bottom: 1px solid var(--rule);
-    margin-bottom: 0.25rem;
-  }
-
-  .link-row {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.7rem 0.5rem;
-    border-bottom: 1px solid var(--rule);
-    text-decoration: none;
-    transition: background 0.12s;
-    border-radius: 3px;
-    margin: 0 -0.5rem;
-  }
-  .link-row:last-child { border-bottom: none; }
-  .link-row:hover { background: var(--hover); }
-
-  .link-title {
-    font-family: 'Lora', Georgia, serif;
-    font-size: 0.93rem;
-    font-weight: 400;
-    color: var(--ink);
-    line-height: 1.4;
-    flex: 1;
-    min-width: 0;
-  }
-  .link-row:hover .link-title { color: var(--accent); }
-
-  .link-right {
-    text-align: right;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.15rem;
-  }
-  .link-source {
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    white-space: nowrap;
-  }
-  .link-year {
-    font-size: 0.65rem;
-    color: var(--ink-faint);
-    white-space: nowrap;
-  }
-  .link-desc {
-    font-size: 0.78rem;
-    color: var(--ink-mid);
-    line-height: 1.5;
-    margin-top: 0.2rem;
-    flex-basis: 100%;
-    padding-left: 0;
-  }
-
-  .link-block {
-    display: block;
-    padding: 0.85rem 0.5rem;
-    border-bottom: 1px solid var(--rule);
-    text-decoration: none;
-    transition: background 0.12s;
-    border-radius: 3px;
-    margin: 0 -0.5rem;
-  }
-  .link-block:last-child { border-bottom: none; }
-  .link-block:hover { background: var(--hover); }
-  .link-block-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.8rem;
-    margin-bottom: 0.2rem;
-  }
-  .link-block .link-title { font-size: 0.92rem; }
-  .link-block:hover .link-title { color: var(--accent); }
-  .link-block .link-desc { margin-top: 0.25rem; }
-
-  footer {
-    border-top: 1px solid var(--rule);
-    padding-top: 1.5rem;
-    margin-top: 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  footer span, footer a {
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    text-decoration: none;
-  }
-  footer a:hover { color: var(--accent); }
-
-  @media (max-width: 500px) {
-    .page { padding: 0 1rem 4rem; }
-    .header { padding: 2rem 0 1.5rem; }
-    .header-name { font-size: 1.6rem; }
-    .link-right { display: none; }
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .section { animation: fadeIn 0.4s ease both; }
-  .section:nth-child(1)  { animation-delay: 0.03s; }
-  .section:nth-child(2)  { animation-delay: 0.06s; }
-  .section:nth-child(3)  { animation-delay: 0.09s; }
-  .section:nth-child(4)  { animation-delay: 0.12s; }
-  .section:nth-child(5)  { animation-delay: 0.15s; }
-  .section:nth-child(6)  { animation-delay: 0.18s; }
-  .section:nth-child(7)  { animation-delay: 0.21s; }
-  .section:nth-child(8)  { animation-delay: 0.24s; }
-</style>
-</head>
-<body>
-<div class="page">
-
-  <div class="header">
-    <div class="header-name">Shivek Narang</div>
-    <div class="header-role">Fulbright Fellow &nbsp;&middot;&nbsp; Neuroscientist &nbsp;&middot;&nbsp; Bioengineer &nbsp;&middot;&nbsp; Recovery Advocate</div>
-    <span class="header-badge">Fulbright U.S. Student Award &rarr; NeuroRestore, EPFL/CHUV, Lausanne 2026&ndash;27</span>
-  </div>
-
-  <!-- FELLOWSHIPS & AWARDS -->
-  <div class="section">
-    <div class="section-label">Fellowships &amp; Awards</div>
-
-    <a class="link-block" href="https://penntoday.upenn.edu/news/penn-students-and-alumni-awarded-fulbright-2026-27-us-student-program-grants" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Fulbright U.S. Student Award</div>
-        <div class="link-right"><span class="link-source">Penn Today</span><span class="link-year">2026</span></div>
-      </div>
-      <div class="link-desc">NeuroRestore, EPFL/CHUV, Lausanne, Switzerland. Closed-loop adaptive DBS under Professor Courtine.</div>
-    </a>
-
-    <a class="link-block" href="https://www.seas.upenn.edu/stories/penn-students-and-alumni-awarded-fulbright-2026-27-u-s-student-program-grants/" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Fulbright Award &mdash; Penn Engineering Announcement</div>
-        <div class="link-right"><span class="link-source">Penn SEAS</span><span class="link-year">2026</span></div>
-      </div>
-    </a>
-
-    <a class="link-block" href="https://penntoday.upenn.edu/news/penn-class-2025-presidents-engagement-innovation-and-sustainability-prize-winners-announced" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Penn President&rsquo;s Engagement Prize Finalist</div>
-        <div class="link-right"><span class="link-source">Penn Today</span><span class="link-year">2025</span></div>
-      </div>
-      <div class="link-desc">Named finalist for Empower Through Recovery among the Class of 2025.</div>
-    </a>
-
-    <a class="link-block" href="https://almanac.upenn.edu/volume-71-number-32" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Penn Almanac &mdash; President&rsquo;s Prize Announcement</div>
-        <div class="link-right"><span class="link-source">Penn Almanac</span><span class="link-year">2025</span></div>
-      </div>
-    </a>
-
-    <a class="link-block" href="https://www.newswise.com/articles/penn-medicine-at-american-academy-of-neurology-annual-meeting-2024" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">AAN Annual Meeting Oral Presentation</div>
-        <div class="link-right"><span class="link-source">Penn Medicine</span><span class="link-year">2024</span></div>
-      </div>
-      <div class="link-desc">Remote Network Effects of Post-traumatic Lesions and Risk of Post-traumatic Epilepsy. Denver, CO. Sigma Xi IFoRE Best Undergraduate Engineering Research Award.</div>
-    </a>
-
-    <a class="link-block" href="https://www.mindyourbrainfoundation.org/grants-fellowships/" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Mind Your Brain Foundation Research Fellow</div>
-        <div class="link-right"><span class="link-source">MYBF</span><span class="link-year">2024</span></div>
-      </div>
-      <div class="link-desc">One of three fellows selected nationally. $2,500 research award.</div>
-    </a>
-
-    <a class="link-block" href="https://casi.sas.upenn.edu/studentprograms/2024winners" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">CASI Research Fellowship &mdash; Aravind Eye Hospital, India</div>
-        <div class="link-right"><span class="link-source">Penn CASI</span><span class="link-year">2024</span></div>
-      </div>
-    </a>
-  </div>
-
-  <!-- CLINICAL CARE & RECOVERY — new section -->
-  <div class="section">
-    <div class="section-label">Clinical Care &amp; Recovery</div>
-
-    <a class="link-row" href="https://www.pennmedicine.org/for-patients-and-visitors/penn-medicine-locations/penn-presbyterian-medical-center" target="_blank">
-      <div class="link-title">Penn Presbyterian Medical Center</div>
-      <div class="link-right"><span class="link-source">Neuro/Trauma ICU &amp; Addiction Care Team</span></div>
-    </a>
-
-    <a class="link-row" href="https://www.pennmedicine.org/providers/profile/casey-halpern" target="_blank">
-      <div class="link-title">Halpern Functional Neurosurgery Clinic, Penn Medicine</div>
-      <div class="link-right"><span class="link-source">Clinical Fellow, DBS Clinic and OR</span></div>
-    </a>
-
-    <a class="link-row" href="https://aravind.org" target="_blank">
-      <div class="link-title">Aravind Eye Hospital, Madurai, India</div>
-      <div class="link-right"><span class="link-source">CASI Research Fellow, Neuro-Ophthalmology</span></div>
-    </a>
-
-    <a class="link-row" href="https://www.whhs.com" target="_blank">
-      <div class="link-title">Washington Hospital Healthcare System</div>
-      <div class="link-right"><span class="link-source">Clinical Care Coordinator &amp; Medical Scribe</span></div>
-    </a>
-  </div>
-
-  <!-- PUBLICATIONS -->
-  <div class="section">
-    <div class="section-label">Publications</div>
-
-    <a class="link-block" href="https://pubmed.ncbi.nlm.nih.gov/33991523/" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Non-invasive, Neurotoxic Surgery Reduces Seizures in a Rat Model of Temporal Lobe Epilepsy</div>
-        <div class="link-right"><span class="link-source">Experimental Neurology</span><span class="link-year">2021</span></div>
-      </div>
-      <div class="link-desc">Zhang et al. Contributing author. Wintermark Lab, Stanford. PMID 33991523.</div>
-    </a>
-
-    <a class="link-block" href="https://pubmed.ncbi.nlm.nih.gov/36441570/" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Same-Day vs Staged Fusion Surgery in Adult Spinal Deformity: Protocol for a Systematic Review</div>
-        <div class="link-right"><span class="link-source">JMIR</span><span class="link-year">2022</span></div>
-      </div>
-      <div class="link-desc">Dagli MM, Narang S et al. PMID 36441570. PMC9745645.</div>
-    </a>
-  </div>
-
-  <!-- FOUNDATION & COMMUNITY -->
-  <div class="section">
-    <div class="section-label">Foundation &amp; Community</div>
-
-    <a class="link-block" href="https://synaptogenesisfoundation.org" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Synaptogenesis Foundation</div>
-        <div class="link-right"><span class="link-source">synaptogenesisfoundation.org</span></div>
-      </div>
-      <div class="link-desc">501(c)(3) parent organization. Houses three initiatives: Empower Through Recovery, the Global Neurorecovery Dialogue Series, and Our Teen Brains.</div>
-    </a>
-
-    <a class="link-block" href="https://empowerthroughrecovery.org" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Empower Through Recovery &mdash; Synaptogenesis Foundation</div>
-        <div class="link-right"><span class="link-source">empowerthroughrecovery.org</span></div>
-      </div>
-      <div class="link-desc">Supporting acquired brain injury survivors through peer mentorship, community reintegration, and recovery-focused programming after clinical rehabilitation ends.</div>
-    </a>
-
-    <a class="link-block" href="https://open.spotify.com/show/4kVGiPWI3fmGqPsGvyXWxN" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Global Neurorecovery Dialogue Series &mdash; Synaptogenesis Foundation</div>
-        <div class="link-right"><span class="link-source">Spotify</span></div>
-      </div>
-      <div class="link-desc">Conversations with survivors, caregivers, clinicians, and researchers exploring life after neurological injury and the challenges of long-term recovery.</div>
-    </a>
-
-    <a class="link-block" href="https://ourteenbrains.com" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Our Teen Brains &mdash; Synaptogenesis Foundation</div>
-        <div class="link-right"><span class="link-source">ourteenbrains.com</span></div>
-      </div>
-      <div class="link-desc">Accessible neuroscience education on adolescent brain development, mental health, and concussion safety. 4,000+ students reached. Adopted by regional school counseling programs.</div>
-    </a>
-
-    <a class="link-block" href="https://www.bayareasfnyouth.org" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Bay Area Society for Neuroscience &mdash; Youth Chapter</div>
-        <div class="link-right"><span class="link-source">bayareasfnyouth.org</span></div>
-      </div>
-      <div class="link-desc">President. 50+ events, 70+ members across 27 Bay Area schools. Brain dissection events for 100+ attendees at Bay Area libraries.</div>
-    </a>
-
-    <a class="link-block" href="https://nutritionnow.org" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">NutritionNow</div>
-        <div class="link-right"><span class="link-source">nutritionnow.org</span></div>
-      </div>
-      <div class="link-desc">Nonprofit combating food insecurity. Raised $3,000+ for Feeding America. Co-founded to support mothers, children, and seniors in underserved communities.</div>
-    </a>
-  </div>
-
-  <!-- RESEARCH PROFILES -->
-  <div class="section">
-    <div class="section-label">Research Profiles</div>
-    <a class="link-row" href="https://scholar.google.com/citations?user=TTKUw0MAAAAJ&hl=en" target="_blank">
-      <div class="link-title">Google Scholar</div>
-      <div class="link-right"><span class="link-source">scholar.google.com</span></div>
-    </a>
-    <a class="link-row" href="https://pubmed.ncbi.nlm.nih.gov/?term=Narang+Shivek" target="_blank">
-      <div class="link-title">PubMed</div>
-      <div class="link-right"><span class="link-source">pubmed.ncbi.nlm.nih.gov</span></div>
-    </a>
-    <a class="link-row" href="https://orcid.org/0000-0002-5051-5622" target="_blank">
-      <div class="link-title">ORCID &mdash; 0000-0002-5051-5622</div>
-      <div class="link-right"><span class="link-source">orcid.org</span></div>
-    </a>
-    <a class="link-row" href="https://www.researchgate.net/profile/Shivek_Narang" target="_blank">
-      <div class="link-title">ResearchGate</div>
-      <div class="link-right"><span class="link-source">researchgate.net</span></div>
-    </a>
-    <a class="link-row" href="https://www.scopus.com/authid/detail.uri?authorId=57223922072" target="_blank">
-      <div class="link-title">Scopus</div>
-      <div class="link-right"><span class="link-source">scopus.com</span></div>
-    </a>
-  </div>
-
-  <!-- RESEARCH PRESENTATIONS -->
-  <div class="section">
-    <div class="section-label">Research Presentations &amp; Posters</div>
-
-    <a class="link-block" href="https://presentations.curf.upenn.edu/poster/correlating-effect-size-and-location-tbi-induced-lesions-likelihood-developing-epilepsy" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">TBI Lesion-Network Mapping Poster</div>
-        <div class="link-right"><span class="link-source">Penn CURF</span><span class="link-year">2023</span></div>
-      </div>
-      <div class="link-desc">Correlating the Effect of Size and Location of TBI-Induced Lesions on the Likelihood of Developing Epilepsy through Functional Connectivity Mapping.</div>
-    </a>
-
-    <a class="link-block" href="https://www.youtube.com/watch?v=Go5vWzBDIqs&list=PLxsU_Sq6IjgfG9yHSqgeMN0nZ14eILKih&index=1&t=1455s" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Rockefeller SSRP &mdash; Amyloid-Beta Aggregation in Alzheimer&rsquo;s</div>
-        <div class="link-right"><span class="link-source">AMNH / YouTube</span><span class="link-year">2020</span></div>
-      </div>
-      <div class="link-desc">American Museum of Natural History presentation. Rockefeller University Summer Science Research Program.</div>
-    </a>
-
-    <a class="link-block" href="https://drive.google.com/file/d/1Grs5kM_XH1KVaSQjgs1A4mRiWkNxj4z-/view" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Stanford Cherry Lab &mdash; ENCODE Genome Conservation Analysis</div>
-        <div class="link-right"><span class="link-source">Google Drive</span></div>
-      </div>
-      <div class="link-desc">Analyzed conservation-associated activity scores across ChIP-seq and DNase-seq datasets for the ENCODE consortium reference epigenome.</div>
-    </a>
-
-    <a class="link-block" href="https://www.youtube.com/watch?v=LDkXaJe9KYk" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Novel Mutations and Protein Structure in Neurological Disease</div>
-        <div class="link-right"><span class="link-source">YouTube</span></div>
-      </div>
-    </a>
-  </div>
-
-  <!-- OUR TEEN BRAINS MEDIA -->
-  <div class="section">
-    <div class="section-label">Our Teen Brains &mdash; Media &amp; Press</div>
-
-    <a class="link-row" href="https://ourteenbrains.com/media-coverage/interviewed-and-featured-in-tri-city-voice-magazine-february-11-2020/" target="_blank">
-      <div class="link-title">Tri-City Voice Feature</div>
-      <div class="link-right"><span class="link-source">Tri-City Voice</span><span class="link-year">Feb 2020</span></div>
-    </a>
-    <a class="link-row" href="http://voyagela.com/interview/meet-shivek-narang-teen-brains-fremont-ca/" target="_blank">
-      <div class="link-title">VoyageLA &mdash; Meet Shivek Narang of Our Teen Brains in Fremont</div>
-      <div class="link-right"><span class="link-source">VoyageLA</span><span class="link-year">2020</span></div>
-    </a>
-    <a class="link-row" href="https://ourteenbrains.com/media-coverage/selected-as-a-davidson-ambassador-for-my-community-service-project-our-teen-brains/" target="_blank">
-      <div class="link-title">Davidson Ambassador &mdash; Our Teen Brains</div>
-      <div class="link-right"><span class="link-source">Davidson Institute</span><span class="link-year">2020</span></div>
-    </a>
-    <a class="link-row" href="https://ourteenbrains.com/media-coverage/tri-city-voice/" target="_blank">
-      <div class="link-title">World Science Scholar Newsletter Feature</div>
-      <div class="link-right"><span class="link-source">World Science Scholars</span><span class="link-year">2020</span></div>
-    </a>
-    <a class="link-row" href="https://ourteenbrains.com/media-coverage/featured-in-a-podcast-teen-brains-mental-health-and-black-lives-matter/" target="_blank">
-      <div class="link-title">Podcast &mdash; Teen Brains, Mental Health and Black Lives Matter</div>
-      <div class="link-right"><span class="link-source">ourteenbrains.com</span><span class="link-year">2020</span></div>
-    </a>
-    <a class="link-row" href="https://ourteenbrains.com/media-coverage/our-teen-brains-is-a-social-emotional-development-resource-as-part-of-american-school-counselors-association-asca-toolkit/" target="_blank">
-      <div class="link-title">ASCA Toolkit &mdash; Social/Emotional Development Resource</div>
-      <div class="link-right"><span class="link-source">ASCA</span><span class="link-year">2020</span></div>
-    </a>
-    <a class="link-row" href="https://www.pixeljournal.org/stories-blog/2021/5/24/shivek-narang-our-teen-brains" target="_blank">
-      <div class="link-title">Pixel Journal Feature &mdash; Our Teen Brains</div>
-      <div class="link-right"><span class="link-source">Pixel Journal</span><span class="link-year">2021</span></div>
-    </a>
-  </div>
-
-  <!-- OUR TEEN BRAINS PODCAST & VIDEO -->
-  <div class="section">
-    <div class="section-label">Our Teen Brains &mdash; Podcast &amp; Video</div>
-
-    <a class="link-row" href="https://open.spotify.com/show/6GTlHGhKFDVKmE7GnroWBT" target="_blank">
-      <div class="link-title">Our Teen Brains with Shivek &mdash; Spotify</div>
-      <div class="link-right"><span class="link-source">Spotify</span></div>
-    </a>
-    <a class="link-row" href="https://podcasts.apple.com/gb/podcast/our-teen-brains-with-shivek/id1522304253" target="_blank">
-      <div class="link-title">Our Teen Brains with Shivek &mdash; Apple Podcasts</div>
-      <div class="link-right"><span class="link-source">Apple Podcasts</span></div>
-    </a>
-    <a class="link-row" href="https://www.listennotes.com/podcasts/our-teen-brains-with-shivek-shivek-narang-eBDhocdZrX5/" target="_blank">
-      <div class="link-title">Our Teen Brains with Shivek &mdash; Full Episode Archive</div>
-      <div class="link-right"><span class="link-source">Listen Notes</span></div>
-    </a>
-    <a class="link-row" href="https://www.youtube.com/watch?v=O_oeJy2OgCo&list=PLxsU_Sq6IjgeIhV6G2z4k-b34MDLtFHLl" target="_blank">
-      <div class="link-title">Our Teen Brains &mdash; YouTube Channel</div>
-      <div class="link-right"><span class="link-source">YouTube</span></div>
-    </a>
-    <a class="link-row" href="https://www.youtube.com/watch?v=vyTeLXmHPBY" target="_blank">
-      <div class="link-title">Our Teen Brains &mdash; The Purpose of My Organization</div>
-      <div class="link-right"><span class="link-source">YouTube</span><span class="link-year">2019</span></div>
-    </a>
-  </div>
-
-  <!-- PENN & ACADEMIC RECOGNITION -->
-  <div class="section">
-    <div class="section-label">Penn &amp; Academic Recognition</div>
-
-    <a class="link-row" href="https://curf.upenn.edu/sites/default/files/2023-09/CURF%20Research%20Expo%202023%20Program.pdf" target="_blank">
-      <div class="link-title">Penn CURF Research Expo 2023</div>
-      <div class="link-right"><span class="link-source">Penn CURF</span><span class="link-year">2023</span></div>
-    </a>
-    <a class="link-row" href="https://curf.upenn.edu/sites/default/files/2024-09/CURF%20Research%20Expo%202024%20Program_0.pdf" target="_blank">
-      <div class="link-title">Penn CURF Research Expo 2024</div>
-      <div class="link-right"><span class="link-source">Penn CURF</span><span class="link-year">2024</span></div>
-    </a>
-    <a class="link-row" href="https://aravind.org/aravindnews/17664/" target="_blank">
-      <div class="link-title">Aravind Eye Care Fellowship Feature</div>
-      <div class="link-right"><span class="link-source">Aravind Eye Care</span><span class="link-year">2024</span></div>
-    </a>
-    <a class="link-row" href="https://casistudentprograms.wordpress.com/2024/07/16/eye-camps-vision-centers-tertiary-hospitals-and-everything-in-between-the-incredible-world-of-eye-care-at-aravind/" target="_blank">
-      <div class="link-title">Eye Camps, Vision Centers, Tertiary Hospitals &mdash; CASI Blog</div>
-      <div class="link-right"><span class="link-source">CASI Blog</span><span class="link-year">2024</span></div>
-    </a>
-  </div>
-
-  <!-- EARLIER HONORS — collapsed from full high school section -->
-  <div class="section">
-    <div class="section-label">Earlier Honors &amp; Recognition</div>
-
-    <a class="link-row" href="https://www.biotechinstitute.org/biogeneius" target="_blank">
-      <div class="link-title">BioGENEius National Finalist</div>
-      <div class="link-right"><span class="link-source">Biotechnology Institute</span><span class="link-year">2019, 2020</span></div>
-    </a>
-    <a class="link-row" href="https://www.worldsciencescholars.org" target="_blank">
-      <div class="link-title">World Science Scholar</div>
-      <div class="link-right"><span class="link-source">World Science Foundation</span><span class="link-year">2020</span></div>
-    </a>
-    <a class="link-row" href="https://csef.usc.edu/History/2016/pictures/Portrait/41819.html" target="_blank">
-      <div class="link-title">California State Science Fair &mdash; Grade 7</div>
-      <div class="link-right"><span class="link-source">CSEF / USC</span><span class="link-year">2016</span></div>
-    </a>
-  </div>
-
-  <!-- INNOVATION & PROJECTS -->
-  <div class="section">
-    <div class="section-label">Innovation &amp; Projects</div>
-
-    <a class="link-block" href="https://drive.google.com/file/d/1bN2cCpJVd7Ej8sP7A7s1AkPSl5mHfdjS/view" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Post-TBI Epilepsy Risk Prediction Models</div>
-        <div class="link-right"><span class="link-source">Report</span></div>
-      </div>
-    </a>
-
-    <a class="link-block" href="https://drive.google.com/file/d/1vLh_c45MhvOnqPMs8mdNp1h3_S2_y-lS/view" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">GlucaLink &mdash; Mobile Prenatal Diabetes Tracking</div>
-        <div class="link-right"><span class="link-source">Demo</span></div>
-      </div>
-      <div class="link-desc">AI-assisted platform bridging gestational diabetes patient monitoring and physician visibility between appointments.</div>
-    </a>
-
-    <a class="link-block" href="https://docs.google.com/presentation/d/1qqB6O0noeZ2En1dnmyMMBa7HHCuSQLp_/edit?slide=id.p1#slide=id.p1" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">OxyTransplant &mdash; Passive Oxygenation Device for Organ Transport</div>
-        <div class="link-right"><span class="link-source">Slide Deck</span></div>
-      </div>
-      <div class="link-desc">Medical device addressing ischemic injury during organ transport. Stakeholder interviews with transplant surgeons.</div>
-    </a>
-
-    <a class="link-block" href="https://drive.google.com/file/d/1fnk0CmosPpF4xswf8B8PLEFqmbSn1quo/view" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Digital Health &amp; Big Tech &mdash; Apple, Google, Amazon Strategy Analysis</div>
-        <div class="link-right"><span class="link-source">Slide Deck</span></div>
-      </div>
-    </a>
-
-    <a class="link-block" href="https://drive.google.com/file/d/17gndojDsl4QnA-AI5hoY9fwK_7IyWXLn/view" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Crush&rsquo;n Flush &mdash; Medication Delivery for Enteral Patients</div>
-        <div class="link-right"><span class="link-source">Pitch Deck</span></div>
-      </div>
-    </a>
-
-    <a class="link-block" href="https://drive.google.com/file/d/1ggcr6vqg6UlnnGTUUpImaLm3jd3v-ItT/view" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Credit Fraud Detection &mdash; ML Models for Secure Transactions</div>
-        <div class="link-right"><span class="link-source">Project</span></div>
-      </div>
-    </a>
-
-    <a class="link-block" href="https://drive.google.com/file/d/1JAhR4TB8VxJcEN-Hty6ODoOBgcKc_H5HyA/view" target="_blank">
-      <div class="link-block-head">
-        <div class="link-title">Primate Phylogenetics &mdash; mtDNA Evolutionary Analysis of Baboons</div>
-        <div class="link-right"><span class="link-source">Analysis</span></div>
-      </div>
-    </a>
-  </div>
-
-  <!-- WRITING -->
-  <div class="section">
-    <div class="section-label">Writing</div>
-
-    <a class="link-row" href="https://medium.com/@mrshiveknarang" target="_blank">
-      <div class="link-title">Medium &mdash; @mrshiveknarang</div>
-      <div class="link-right"><span class="link-source">medium.com</span></div>
-    </a>
-    <a class="link-row" href="https://medium.com/@mrshiveknarang/choosing-where-to-seek-health-care-is-a-significant-decision-for-patients-and-is-dependent-on-many-974aaa79b1d7" target="_blank">
-      <div class="link-title">Yelp Sentiment Analysis &mdash; Predicting Healthcare Satisfaction</div>
-      <div class="link-right"><span class="link-source">Medium</span></div>
-    </a>
-    <a class="link-row" href="https://medium.com/@mrshiveknarang/6-stage-synthesis-of-1-bromo-3-chloro-5-iodobenzene-from-aniline-53ae188f14a6" target="_blank">
-      <div class="link-title">6-Stage Synthesis of 1-Bromo-3-Chloro-5-Iodobenzene from Aniline</div>
-      <div class="link-right"><span class="link-source">Medium</span></div>
-    </a>
-  </div>
-
-  <!-- PROFILES & CONTACT -->
-  <div class="section">
-    <div class="section-label">Profiles &amp; Contact</div>
-
-    <a class="link-row" href="https://shiveknarang.github.io" target="_blank">
-      <div class="link-title">Personal Website</div>
-      <div class="link-right"><span class="link-source">shiveknarang.github.io</span></div>
-    </a>
-    <a class="link-row" href="https://www.linkedin.com/in/shiveknarang" target="_blank">
-      <div class="link-title">LinkedIn</div>
-      <div class="link-right"><span class="link-source">linkedin.com/in/shiveknarang</span></div>
-    </a>
-    <a class="link-row" href="mailto:shivekn@alumni.upenn.edu">
-      <div class="link-title">Email</div>
-      <div class="link-right"><span class="link-source">shivekn@alumni.upenn.edu</span></div>
-    </a>
-  </div>
-
-  <footer>
-    <span>&copy; 2026 Shivek Narang</span>
-    <a href="https://shiveknarang.github.io">shiveknarang.github.io</a>
-  </footer>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Academic affiliations, research publications, community initiatives and professional resources of Shivek Narang."><title>Shivek Narang | Links</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafaf8;color:#1a1a1a;font:15px/1.65 Inter,Arial,sans-serif}a{color:#1a3a5c;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid #1a3a5c;outline-offset:3px}nav{border-bottom:1px solid #ddd9d0;padding:12px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}nav div{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:12px;text-transform:uppercase;letter-spacing:.05em}.page{max-width:780px;margin:auto;padding:36px 28px 60px}header{background:#1a3a5c;color:white;border-radius:8px;padding:28px;margin-bottom:24px}header a{color:white}h1{font:500 36px Georgia,serif;margin:0 0 6px}.role{color:#d4dfeb;font-size:12px;text-transform:uppercase;letter-spacing:.08em}header p{margin:8px 0}.toc{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:32px}.toc a{border:1px solid #ddd9d0;background:#f2f0eb;border-radius:4px;padding:4px 9px;font-size:12px}section{margin-bottom:32px;scroll-margin-top:20px}h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#666;border-bottom:1px solid #ddd9d0;padding-bottom:8px}.entry{display:block;padding:11px 4px;border-bottom:1px solid #e5e3de;border-radius:3px;color:#1a1a1a}.entry:hover{background:#f2f0eb;text-decoration:none}.entry:hover .name{text-decoration:underline;color:#1a3a5c}.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.name{font-weight:600;font-size:14px}.source{font-size:11px;color:#666;text-align:right;max-width:40%}.desc{font-size:13px;color:#4a4a4a;margin-top:3px}footer{border-top:1px solid #ddd9d0;padding-top:16px;font-size:12px;color:#666}@media(max-width:520px){.page{padding:20px 16px}header{padding:22px}h1{font-size:30px}.head{display:block}.source{display:block;text-align:left;max-width:none}.toc a{font-size:11px}}</style></head><body><nav><strong>Shivek Narang</strong><div><a href="index.html">Home</a><a href="shivek_full_profile.html">Academic profile</a><a href="links.html" aria-current="page">Links</a><a href="mailto:shivekn@alumni.upenn.edu">Contact</a></div></nav><main class="page"><header><h1>Shivek Narang</h1><p class="role">Fulbright Research Fellow | Neuroscience &amp; Bioengineering</p><p>Academic affiliations, research, community initiatives and selected resources.</p><p>Fulbright U.S. Student Award · NeuroRestore, EPFL/CHUV · 2026–27</p></header><div class="toc" aria-label="Page sections">
+<a href="#section-0">Academic affiliations</a>
+<a href="#section-1">Fellowships &amp; awards</a>
+<a href="#section-2">Publications</a>
+<a href="#section-3">Research profiles</a>
+<a href="#section-4">Clinical care &amp; recovery</a>
+<a href="#section-5">Foundation &amp; community</a>
+<a href="#section-6">Research presentations &amp; posters</a>
+<a href="#section-7">Our Teen Brains: media &amp; press</a>
+<a href="#section-8">Our Teen Brains: podcast &amp; video</a>
+<a href="#section-9">Penn &amp; academic recognition</a>
+<a href="#section-10">Earlier honors &amp; recognition</a>
+<a href="#section-11">Innovation &amp; projects</a>
+<a href="#section-12">Writing</a>
+<a href="#section-13">Profiles &amp; contact</a>
 </div>
-</body>
-</html>
+<section id="section-0"><h2>Academic affiliations</h2>
+<a class="entry" href="https://people.epfl.ch/shivek.narang?lang=en" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">EPFL institutional profile</span><span class="source">EPFL</span></div><div class="desc">Fulbright Research Fellow at NeuroRestore, Switzerland.</div></a>
+<a class="entry" href="https://www.neurorestore.swiss" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">NeuroRestore</span><span class="source">EPFL / CHUV</span></div><div class="desc">Translational neuroscience, neuromodulation and neurological recovery.</div></a>
+<a class="entry" href="https://www.rnetlab.org/team.html" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Stanford rNET Laboratory</span><span class="source">Stanford</span></div><div class="desc">Intracranial electrophysiology and network neuroscience.</div></a>
+<a class="entry" href="https://med.stanford.edu/buch-lab.html" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Buch Laboratory</span><span class="source">Stanford</span></div></a>
+<a class="entry" href="https://cnt.upenn.edu/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Center for Neuroengineering &amp; Therapeutics</span><span class="source">Penn</span></div><div class="desc">TRACK-TBI research and network neuroscience.</div></a>
+</section>
+<section id="section-1"><h2>Fellowships &amp; awards</h2>
+<a class="entry" href="https://penntoday.upenn.edu/news/penn-students-and-alumni-awarded-fulbright-2026-27-us-student-program-grants" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Fulbright U.S. Student Award</span><span class="source">Penn Today · 2026</span></div><div class="desc">NeuroRestore, EPFL/CHUV, Switzerland. Research in neuromodulation and neurological recovery.</div></a>
+<a class="entry" href="https://www.seas.upenn.edu/stories/penn-students-and-alumni-awarded-fulbright-2026-27-u-s-student-program-grants/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Fulbright Award: Penn Engineering announcement</span><span class="source">Penn SEAS · 2026</span></div></a>
+<a class="entry" href="https://penntoday.upenn.edu/news/penn-class-2025-presidents-engagement-innovation-and-sustainability-prize-winners-announced" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Penn President’s Engagement Prize Finalist</span><span class="source">Penn Today · 2025</span></div><div class="desc">Empower Through Recovery.</div></a>
+<a class="entry" href="https://almanac.upenn.edu/volume-71-number-32" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Penn Almanac: President’s Prize announcement</span><span class="source">2025</span></div></a>
+<a class="entry" href="https://www.newswise.com/articles/penn-medicine-at-american-academy-of-neurology-annual-meeting-2024" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">AAN Annual Meeting oral presentation</span><span class="source">Penn Medicine · 2024</span></div><div class="desc">Remote network effects of post-traumatic lesions and risk of post-traumatic epilepsy. Sigma Xi IFoRE Best Undergraduate Engineering Research Award (2024).</div></a>
+<a class="entry" href="https://www.mindyourbrainfoundation.org/grants-fellowships/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Mind Your Brain Foundation Research Fellowship</span><span class="source">2024</span></div><div class="desc">One of three fellows selected nationally. $2,500 research award.</div></a>
+<a class="entry" href="https://casi.sas.upenn.edu/studentprograms/2024winners" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">CASI Research Fellowship: Aravind Eye Hospital</span><span class="source">Penn CASI · 2024</span></div></a>
+</section>
+<section id="section-2"><h2>Publications</h2>
+<a class="entry" href="https://pubmed.ncbi.nlm.nih.gov/36441570/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Same-Day vs Staged Fusion Surgery in Adult Spinal Deformity: Protocol for a Systematic Review</span><span class="source">JMIR · 2022</span></div><div class="desc">Dagli MM, Narang S et al. PMID 36441570. PMC9745645.</div></a>
+<a class="entry" href="https://pubmed.ncbi.nlm.nih.gov/33991523/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Non-invasive, Neurotoxic Surgery Reduces Seizures in a Rat Model of Temporal Lobe Epilepsy</span><span class="source">Experimental Neurology · 2021</span></div><div class="desc">Zhang et al. Contributing author. Wintermark Lab, Stanford.</div></a>
+</section>
+<section id="section-3"><h2>Research profiles</h2>
+<a class="entry" href="https://scholar.google.com/citations?user=TTKUw0MAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Google Scholar</span><span class="source"></span></div></a>
+<a class="entry" href="https://pubmed.ncbi.nlm.nih.gov/?term=Narang+Shivek" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">PubMed</span><span class="source"></span></div></a>
+<a class="entry" href="https://orcid.org/0000-0002-5051-5622" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">ORCID: 0000-0002-5051-5622</span><span class="source"></span></div></a>
+<a class="entry" href="https://www.researchgate.net/profile/Shivek_Narang" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">ResearchGate</span><span class="source"></span></div></a>
+<a class="entry" href="https://www.scopus.com/authid/detail.uri?authorId=57223922072" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Scopus</span><span class="source"></span></div></a>
+</section>
+<section id="section-4"><h2>Clinical care &amp; recovery</h2>
+<a class="entry" href="https://www.pennmedicine.org/for-patients-and-visitors/penn-medicine-locations/penn-presbyterian-medical-center" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Penn Presbyterian Medical Center</span><span class="source">Penn Medicine</span></div><div class="desc">Neuro/Trauma ICU and Addiction Care Team.</div></a>
+<a class="entry" href="https://www.pennmedicine.org/providers/profile/casey-halpern" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Halpern Functional Neurosurgery Clinic</span><span class="source">Penn Medicine</span></div><div class="desc">DBS clinic and operating room experience.</div></a>
+<a class="entry" href="https://aravind.org" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Aravind Eye Hospital, Madurai</span><span class="source">India</span></div><div class="desc">CASI Research Fellow, Neuro-Ophthalmology.</div></a>
+<a class="entry" href="https://www.whhs.com" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Washington Hospital Healthcare System</span><span class="source">California</span></div><div class="desc">Clinical Care Coordinator and Medical Scribe.</div></a>
+</section>
+<section id="section-5"><h2>Foundation &amp; community</h2>
+<a class="entry" href="https://synaptogenesisfoundation.org" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Synaptogenesis Foundation</span><span class="source">501(c)(3)</span></div><div class="desc">Parent organization connecting survivor support, research, dialogue and neuroscience education.</div></a>
+<a class="entry" href="https://empowerthroughrecovery.org" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Empower Through Recovery</span><span class="source">Founder &amp; Executive Director</span></div><div class="desc">Peer mentorship, career readiness and community reintegration for brain injury survivors.</div></a>
+<a class="entry" href="https://synaptogenesisfoundation.org/Recovery_Insights_Lab_Global_Work.html" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Recovery Insights Lab</span><span class="source">Research Lead</span></div><div class="desc">Survivor-informed research on recovery and unmet needs.</div></a>
+<a class="entry" href="https://synaptogenesisfoundation.org/dialogue-series.html" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Global Neurorecovery Dialogue Series</span><span class="source">Host</span></div><div class="desc">Conversations with survivors, caregivers, clinicians and researchers.</div></a>
+<a class="entry" href="https://open.spotify.com/show/4vWkuwHG35WVVyJeOkWu5t" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Neurorecovery Dialogues on Spotify</span><span class="source">Spotify</span></div></a>
+<a class="entry" href="https://ourteenbrains.com" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Our Teen Brains</span><span class="source">Neuroscience education</span></div><div class="desc">Adolescent brain development, mental health and concussion safety. Reached 4,000+ students; adopted by regional school counseling programs.</div></a>
+<a class="entry" href="https://www.bayareasfnyouth.org" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Bay Area Society for Neuroscience: Youth Chapter</span><span class="source">Earlier leadership</span></div><div class="desc">President. 50+ events, 70+ members across 27 Bay Area schools. Brain dissection events for 100+ attendees.</div></a>
+<a class="entry" href="https://nutritionnow.org" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">NutritionNow</span><span class="source">Earlier leadership</span></div><div class="desc">Raised $3,000+ for Feeding America; supported underserved communities.</div></a>
+</section>
+<section id="section-6"><h2>Research presentations &amp; posters</h2>
+<article class="entry"><div class="head"><span class="name">Society for Neuroscience Annual Meeting</span><span class="source">2026</span></div><div class="desc">Virtual poster presentation on traumatic brain injury and post-traumatic epilepsy.</div></article>
+<a class="entry" href="https://presentations.curf.upenn.edu/poster/correlating-effect-size-and-location-tbi-induced-lesions-likelihood-developing-epilepsy" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">TBI lesion-network mapping poster</span><span class="source">Penn CURF · 2023</span></div><div class="desc">Functional connectivity mapping and post-traumatic epilepsy risk.</div></a>
+<a class="entry" href="https://www.youtube.com/watch?v=Go5vWzBDIqs&amp;list=PLxsU_Sq6IjgfG9yHSqgeMN0nZ14eILKih&amp;index=1&amp;t=1455s" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Rockefeller SSRP: Amyloid-beta aggregation in Alzheimer’s</span><span class="source">AMNH / YouTube · 2020</span></div></a>
+<a class="entry" href="https://drive.google.com/file/d/1Grs5kM_XH1KVaSQjgs1A4mRiWkNxj4z-/view" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Stanford Cherry Lab: ENCODE genome conservation analysis</span><span class="source">Google Drive</span></div><div class="desc">Conservation-associated activity scores across ChIP-seq and DNase-seq datasets.</div></a>
+<a class="entry" href="https://www.youtube.com/watch?v=LDkXaJe9KYk" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Novel mutations and protein structure in neurological disease</span><span class="source">YouTube</span></div></a>
+</section>
+<section id="section-7"><h2>Our Teen Brains: media &amp; press</h2>
+<a class="entry" href="https://ourteenbrains.com/media-coverage/interviewed-and-featured-in-tri-city-voice-magazine-february-11-2020/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Tri-City Voice feature</span><span class="source">Feb 2020</span></div></a>
+<a class="entry" href="http://voyagela.com/interview/meet-shivek-narang-teen-brains-fremont-ca/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">VoyageLA: Meet Shivek Narang of Our Teen Brains</span><span class="source">2020</span></div></a>
+<a class="entry" href="https://ourteenbrains.com/media-coverage/selected-as-a-davidson-ambassador-for-my-community-service-project-our-teen-brains/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Davidson Ambassador</span><span class="source">2020</span></div></a>
+<a class="entry" href="https://ourteenbrains.com/media-coverage/tri-city-voice/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">World Science Scholar newsletter feature</span><span class="source">2020</span></div></a>
+<a class="entry" href="https://ourteenbrains.com/media-coverage/featured-in-a-podcast-teen-brains-mental-health-and-black-lives-matter/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Podcast: Teen Brains, Mental Health and Black Lives Matter</span><span class="source">2020</span></div></a>
+<a class="entry" href="https://ourteenbrains.com/media-coverage/our-teen-brains-is-a-social-emotional-development-resource-as-part-of-american-school-counselors-association-asca-toolkit/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">ASCA Toolkit: Social/Emotional Development Resource</span><span class="source">2020</span></div></a>
+<a class="entry" href="https://www.pixeljournal.org/stories-blog/2021/5/24/shivek-narang-our-teen-brains" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Pixel Journal feature</span><span class="source">2021</span></div></a>
+</section>
+<section id="section-8"><h2>Our Teen Brains: podcast &amp; video</h2>
+<a class="entry" href="https://open.spotify.com/show/6GTlHGhKFDVKmE7GnroWBT" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Our Teen Brains with Shivek: Spotify</span><span class="source"></span></div></a>
+<a class="entry" href="https://podcasts.apple.com/gb/podcast/our-teen-brains-with-shivek/id1522304253" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Our Teen Brains with Shivek: Apple Podcasts</span><span class="source"></span></div></a>
+<a class="entry" href="https://www.listennotes.com/podcasts/our-teen-brains-with-shivek-shivek-narang-eBDhocdZrX5/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Full episode archive</span><span class="source">Listen Notes</span></div></a>
+<a class="entry" href="https://www.youtube.com/watch?v=O_oeJy2OgCo&amp;list=PLxsU_Sq6IjgeIhV6G2z4k-b34MDLtFHLl" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Our Teen Brains: YouTube</span><span class="source"></span></div></a>
+<a class="entry" href="https://www.youtube.com/watch?v=vyTeLXmHPBY" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">The Purpose of My Organization</span><span class="source">2019</span></div></a>
+</section>
+<section id="section-9"><h2>Penn &amp; academic recognition</h2>
+<a class="entry" href="https://curf.upenn.edu/sites/default/files/2024-09/CURF%20Research%20Expo%202024%20Program_0.pdf" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Penn CURF Research Expo 2024</span><span class="source"></span></div></a>
+<a class="entry" href="https://curf.upenn.edu/sites/default/files/2023-09/CURF%20Research%20Expo%202023%20Program.pdf" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Penn CURF Research Expo 2023</span><span class="source"></span></div></a>
+<a class="entry" href="https://aravind.org/aravindnews/17664/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Aravind Eye Care Fellowship feature</span><span class="source">2024</span></div></a>
+<a class="entry" href="https://casistudentprograms.wordpress.com/2024/07/16/eye-camps-vision-centers-tertiary-hospitals-and-everything-in-between-the-incredible-world-of-eye-care-at-aravind/" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Eye Camps, Vision Centers, Tertiary Hospitals</span><span class="source">CASI Blog · 2024</span></div></a>
+</section>
+<section id="section-10"><h2>Earlier honors &amp; recognition</h2>
+<a class="entry" href="https://www.biotechinstitute.org/biogeneius" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">BioGENEius National Finalist</span><span class="source">2019, 2020</span></div></a>
+<a class="entry" href="https://www.worldsciencescholars.org" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">World Science Scholar</span><span class="source">2020</span></div></a>
+<a class="entry" href="https://csef.usc.edu/History/2016/pictures/Portrait/41819.html" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">California State Science Fair: Grade 7</span><span class="source">2016</span></div></a>
+</section>
+<section id="section-11"><h2>Innovation &amp; projects</h2>
+<a class="entry" href="https://drive.google.com/file/d/1bN2cCpJVd7Ej8sP7A7s1AkPSl5mHfdjS/view" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Post-TBI epilepsy risk prediction models</span><span class="source">Report</span></div></a>
+<a class="entry" href="https://drive.google.com/file/d/1vLh_c45MhvOnqPMs8mdNp1h3_S2_y-lS/view" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">GlucaLink: Mobile prenatal diabetes tracking</span><span class="source">Demo</span></div><div class="desc">AI-assisted platform bridging patient monitoring and physician visibility between appointments.</div></a>
+<a class="entry" href="https://docs.google.com/presentation/d/1qqB6O0noeZ2En1dnmyMMBa7HHCuSQLp_/edit?slide=id.p1#slide=id.p1" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">OxyTransplant: Passive oxygenation device for organ transport</span><span class="source">Slide deck</span></div><div class="desc">Medical device addressing ischemic injury during organ transport.</div></a>
+<a class="entry" href="https://drive.google.com/file/d/1fnk0CmosPpF4xswf8B8PLEFqmbSn1quo/view" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Digital health and Big Tech strategy analysis</span><span class="source">Slide deck</span></div></a>
+<a class="entry" href="https://drive.google.com/file/d/17gndojDsl4QnA-AI5hoY9fwK_7IyWXLn/view" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Crush’n Flush: Medication delivery for enteral patients</span><span class="source">Pitch deck</span></div></a>
+<a class="entry" href="https://drive.google.com/file/d/1ggcr6vqg6UlnnGTUUpImaLm3jd3v-ItT/view" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Credit fraud detection</span><span class="source">Project</span></div></a>
+<a class="entry" href="https://drive.google.com/file/d/1JAhR4TB8VxJcEN-Hty6ODoOBgcKc_H5HyA/view" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Primate phylogenetics: mtDNA evolutionary analysis</span><span class="source">Analysis</span></div></a>
+</section>
+<section id="section-12"><h2>Writing</h2>
+<a class="entry" href="https://medium.com/@mrshiveknarang" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Medium: @mrshiveknarang</span><span class="source"></span></div></a>
+<a class="entry" href="https://medium.com/@mrshiveknarang/choosing-where-to-seek-health-care-is-a-significant-decision-for-patients-and-is-dependent-on-many-974aaa79b1d7" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">Yelp sentiment analysis: Predicting healthcare satisfaction</span><span class="source"></span></div></a>
+<a class="entry" href="https://medium.com/@mrshiveknarang/6-stage-synthesis-of-1-bromo-3-chloro-5-iodobenzene-from-aniline-53ae188f14a6" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">6-stage synthesis of 1-bromo-3-chloro-5-iodobenzene from aniline</span><span class="source"></span></div></a>
+</section>
+<section id="section-13"><h2>Profiles &amp; contact</h2>
+<a class="entry" href="index.html"><div class="head"><span class="name">Personal website</span><span class="source"></span></div></a>
+<a class="entry" href="shivek_full_profile.html"><div class="head"><span class="name">Full academic profile</span><span class="source"></span></div></a>
+<a class="entry" href="https://www.linkedin.com/in/shiveknarang" target="_blank" rel="noopener noreferrer"><div class="head"><span class="name">LinkedIn</span><span class="source"></span></div></a>
+<a class="entry" href="mailto:shivekn@alumni.upenn.edu"><div class="head"><span class="name">Email: shivekn@alumni.upenn.edu</span><span class="source"></span></div></a>
+</section>
+<footer>© 2026 Shivek Narang · Updated December 2026 · <a href="index.html">Home</a></footer></main></body></html>
